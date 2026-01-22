@@ -20,6 +20,16 @@ public class OrderItemEntity {
     @Column(name = "id_order", nullable = false)
     private Integer idOrder;
 
+    @Column(name = "id_pizza", nullable = false)
+    private Integer idPizza;
+
+
+    @Column(nullable = false, columnDefinition = "DECIMAL(2,1)")
+    private Double quantity;
+
+    @Column(nullable = false, columnDefinition = "DECIMAL(5,2)")
+    private Double price;
+
     @ManyToOne
     @JoinColumn(name = "id_order", referencedColumnName = "id_order", insertable = false, updatable = false)
     private OrderEntity order;
@@ -28,9 +38,5 @@ public class OrderItemEntity {
     @JoinColumn(name = "id_pizza", referencedColumnName = "id_pizza",insertable = false, nullable = false)
     private PizzaEntity pizza;
 
-    @Column(nullable = false, columnDefinition = "DECIMAL(2,1)")
-    private Double quantity;
 
-    @Column(nullable = false, columnDefinition = "DECIMAL(5,2)")
-    private Double price;
 }
