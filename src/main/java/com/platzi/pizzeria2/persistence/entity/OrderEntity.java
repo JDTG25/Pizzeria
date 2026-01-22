@@ -40,4 +40,5 @@ public class OrderEntity {
 
     @OneToMany(mappedBy = "order")
     private List<OrderItemEntity> items;
+
 }

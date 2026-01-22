@@ -15,7 +15,7 @@ public class CustomerEntity {
     @Column(name = "id_customer",length = 15, nullable = false)
     private String idCustomer;
 
-    @Column(nullable = false, length = 60, unique = true)
+    @Column(nullable = false, length = 60)
     private String name;
 
     @Column(length = 100)

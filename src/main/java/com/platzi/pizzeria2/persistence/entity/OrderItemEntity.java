@@ -13,16 +13,15 @@ import lombok.Setter;
 @NoArgsConstructor
 public class OrderItemEntity {
     @Id
-    @Column(name = "id_item", nullable = false)
-    private Integer idItem;
-
-    @Id
     @Column(name = "id_order", nullable = false)
     private Integer idOrder;
 
+    @Id
+    @Column(name = "id_item", nullable = false)
+    private Integer idItem;
+
     @Column(name = "id_pizza", nullable = false)
     private Integer idPizza;
-
 
     @Column(nullable = false, columnDefinition = "DECIMAL(2,1)")
     private Double quantity;
@@ -30,13 +29,14 @@ public class OrderItemEntity {
     @Column(nullable = false, columnDefinition = "DECIMAL(5,2)")
     private Double price;
 
+    @OneToOne
+    @JoinColumn(name = "id_pizza", referencedColumnName = "id_pizza",insertable = false, updatable = false)
+    private PizzaEntity pizza;
+
     @ManyToOne
     @JoinColumn(name = "id_order", referencedColumnName = "id_order", insertable = false, updatable = false)
     private OrderEntity order;
 
-    @OneToOne
-    @JoinColumn(name = "id_pizza", referencedColumnName = "id_pizza",insertable = false, nullable = false)
-    private PizzaEntity pizza;
 
 
 }
