@@ -16,9 +16,11 @@ import java.util.Objects;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderItemId implements Serializable{
+    //importante que el ti´po de dato sea lo mismo a los Entitys
     private Integer idOrder;
     private Integer idItem;
 
+    //esto cuenta con la implementacion de la interfaz serializable
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
